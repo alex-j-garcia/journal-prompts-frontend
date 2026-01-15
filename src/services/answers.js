@@ -1,5 +1,5 @@
 import api from '@/services/api';
-import createAuthenticationHeaderFromUser from '@/modules/common/utils/createAuthenticationHeaderFromUser';
+import createAuthenticationHeaderFromUser from '@/services/auth-utils/createAuthenticationHeaderFromUser';
 import constants from '@/constants';
 
 const addPromptAnswer = async (promptAnswer) => {

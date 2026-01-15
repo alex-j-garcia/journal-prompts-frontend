@@ -1,6 +1,6 @@
-import usePrompt from '@/modules/prompt/usePrompt';
+import usePrompt from '@/modules/prompt/hooks/usePrompt';
 import Layout from '@/modules/common/components/Layout';
-import JournalEntry from '@/modules/prompt/JournalEntry';
+import JournalEntry from '@/modules/prompt/components/JournalEntry';
 
 const Prompt = ({ user, }) => {
   const {

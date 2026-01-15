@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import useLocalStorage from '@/modules/prompt/useLocalStorage';
+import useLocalStorage from '@/modules/prompt/hooks/useLocalStorage';
 import promptsService from '@/services/prompts';
 import answersService from '@/services/answers';
 

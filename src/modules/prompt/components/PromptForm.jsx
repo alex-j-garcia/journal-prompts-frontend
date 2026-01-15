@@ -1,4 +1,4 @@
-import usePromptForm from '@/modules/prompt/usePromptForm';
+import usePromptForm from '@/modules/prompt/hooks/usePromptForm';
 
 const PromptForm = ({ prompt }) => {
   const {
@@ -18,7 +18,7 @@ const PromptForm = ({ prompt }) => {
 
         <div className='journalEntry-wordCount'>
           <span>
-            {`${wordCount}/150`}
+            {`${wordCount}/150 words`}
           </span>
         </div>
 

@@ -1,4 +1,4 @@
-import PromptForm from '@/modules/prompt/PromptForm';
+import PromptForm from '@/modules/prompt/components/PromptForm';
 import AnswersList from '@/modules/common/components/AnswersList';
 
 const JournalEntry = ({ prompt }) => {

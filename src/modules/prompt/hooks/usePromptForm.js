@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import useWordCount from '@/modules/prompt/useWordCount';
+import useWordCount from '@/modules/prompt/hooks/useWordCount';
 import answersService from '@/services/answers';
 
 const usePromptForm = ({ dailyPrompt, setPrompt, user }) => {
