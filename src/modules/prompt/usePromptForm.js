@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import useWordCount from '@modules/prompt/useWordCount';
-import answersService from '@services/answers';
+import useWordCount from '@/modules/prompt/useWordCount';
+import answersService from '@/services/answers';
 
-const usePromptForm = (user, prompt, triggerRefetch) => {
+const usePromptForm = ({ dailyPrompt, setPrompt, user }) => {
   const [answer, setAnswer] = useState('');
   const [wordCount, setWordCount] = useWordCount();
 
@@ -16,15 +16,15 @@ const usePromptForm = (user, prompt, triggerRefetch) => {
     submitEvent.preventDefault();
 
     try {
-      await answersService.addPromptAnswer({
+      const allPromptAnswers = await answersService.addPromptAnswer({
         user,
         answer,
-        promptId: prompt.id,
+        promptId: dailyPrompt.id,
       });
 
       setAnswer('');
       setWordCount('');
-      triggerRefetch();
+      setPrompt({ ...prompt, answers: allPromptAnswers });
     } catch (error) {
       console.log(`Error submitting answer: ${error}`)
     }

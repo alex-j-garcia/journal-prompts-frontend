@@ -1,16 +1,12 @@
-import usePromptForm from '@modules/prompt/usePromptForm';
+import usePromptForm from '@/modules/prompt/usePromptForm';
 
-const PromptForm = ({
-  user,
-  prompt,
-  triggerRefetch,
-}) => {
+const PromptForm = ({ prompt }) => {
   const {
     answer,
     wordCount,
     updateAnswer,
     submitAnswer,
-  } = usePromptForm(user, prompt, triggerRefetch);
+  } = usePromptForm(prompt);
 
   return (
     <div>

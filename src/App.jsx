@@ -1,10 +1,9 @@
 import { Route, Routes, } from 'react-router-dom';
-import useUser from '@hooks/useUser';
-import Prompt from '@modules/prompt';
-import Login from '@modules/login';
-import Feed from '@modules/feed';
-import { LINKS } from '@modules/common/api/constants'
-import './App.css'
+import useUser from '@/hooks/useUser';
+import Prompt from '@/modules/prompt';
+import Login from '@/modules/login';
+import Feed from '@/modules/feed';
+import constants from '@/constants';
 
 function App() {
   const [user, setUser] = useUser();
@@ -13,15 +12,15 @@ function App() {
     <div className='app'>
       <Routes>
         <Route
-          path={LINKS.login}
+          path={constants.URLS.LOGIN}
           element={<Login handleLogin={setUser} />}
         />
         <Route
-          path={LINKS.feed}
+          path={constants.URLS.FEED}
           element={<Feed user={user} />}
         />
         <Route
-          path={LINKS.home}
+          path={constants.URLS.HOME}
           element={<Prompt user={user} />}
         />
       </Routes>

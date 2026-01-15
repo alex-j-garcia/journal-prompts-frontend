@@ -1,4 +1,4 @@
-import Layout from '@modules/common/components/Layout';
+import Layout from '@/modules/common/components/Layout';
 
 const Feed = ({ user }) => {
   return (

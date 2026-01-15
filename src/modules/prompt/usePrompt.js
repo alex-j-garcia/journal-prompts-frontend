@@ -1,54 +1,45 @@
 import { useState, useEffect } from 'react';
-import useLocalStorage from '@modules/prompt/useLocalStorage';
-import promptsService from '@services/prompts';
-import answersService from '@services/answers';
+import useLocalStorage from '@/modules/prompt/useLocalStorage';
+import promptsService from '@/services/prompts';
+import answersService from '@/services/answers';
 
 const usePrompt = (user) => {
   const [prompt, setPrompt] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isRefetch, setIsRefetch] = useState(false);
   const [localEntries, setLocalEntries] = useLocalStorage();
-  
-  const fetchPrompt = async () => {
-    try {
-      const prompt = await promptsService.getActivePrompt(user);
-      return prompt;
-    } catch (error) {
-      console.log(`Error fetching prompt: ${error}`);
-    }
-  };
 
-  const setActivePrompt = async () => {
-    setIsLoading(true);
+  // const setActivePrompt = async () => {
+  //   setIsLoading(true);
 
-    try {
-      const prompt = await fetchPrompt();
+  //   try {
+  //     const prompt = await fetchPrompt();
       
-      // Unregistered users who've answered prompt are shown modified prompt
-      if (!user && Object.hasOwn(localEntries, prompt.id)) {
-        const freshAnswers = await answersService.getPromptAnswers(prompt.id);
-        const currentPromptUpdate = {
-          ...prompt,
-          answers: freshAnswers
-        };
+  //     // Unregistered users who've answered prompt are shown modified prompt
+  //     if (!user && Object.hasOwn(localEntries, prompt.id)) {
+  //       const freshAnswers = await answersService.getPromptAnswers(prompt.id);
+  //       const currentPromptUpdate = {
+  //         ...prompt,
+  //         answers: freshAnswers
+  //       };
         
-        setPrompt({ ...currentPromptUpdate });
+  //       setPrompt({ ...currentPromptUpdate });
 
-        setLocalEntries({
-          ...localEntries,
-          [prompt.id]: currentPromptUpdate,
-        });
-      } else {
-        // All users that haven't answered are shown prompt as-is.
-        // If a registered user's answered, payload includes answers
-        setPrompt(prompt);
-      }
-    } catch (exception) {
-      console.log(`Error fetching prompt: ${exception.name}: ${exception.message}`);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  //       setLocalEntries({
+  //         ...localEntries,
+  //         [prompt.id]: currentPromptUpdate,
+  //       });
+  //     } else {
+  //       // All users that haven't answered are shown prompt as-is.
+  //       // If a registered user's answered, payload includes answers
+  //       setPrompt(prompt);
+  //     }
+  //   } catch (exception) {
+  //     console.log(`Error fetching prompt: ${exception.name}: ${exception.message}`);
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
 
   const setActivePromptWithAnswers = async () => {
     setIsRefetch(false);
@@ -72,23 +63,31 @@ const usePrompt = (user) => {
   };
 
   useEffect(() => {
-    if (!isRefetch && !Object.hasOwn(prompt, 'content')) {
-      setActivePrompt();
-    }
+    setIsLoading(true);
+    
+    const fetchPrompt = async () => {
+      try {
+        const prompt = await promptsService.getActivePrompt(user);
+        setPrompt(prompt);
+      } catch (error) {
+        console.log(`Error fetching prompt: ${error}`);
+      } finally {
+        setIsLoading(false);
+      }
+    };
 
-    if (isRefetch) {
-      setActivePromptWithAnswers();
-    }
-  }, [isRefetch]);
+    fetchPrompt();
+  }, []);
 
-  const triggerRefetch = () => {
-    setIsRefetch(true);
-  };
+  // const triggerRefetch = () => {
+  //   setIsRefetch(true);
+  // };
 
   return { 
     prompt,
+    setPrompt,
     isLoading,
-    triggerRefetch,
+    // triggerRefetch,
   };
 };
 

@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import getWordCountFromText from './getWordCount';
+import getWordCountFromText from '@/utils/getWordCount';
 
 test('it should return correct count for text with no punctuation', () => {
   expect(getWordCountFromText('One two three')).toBe(3);

@@ -1,3 +1,3 @@
-import Prompt from '@modules/prompt/Prompt';
+import Prompt from '@/modules/prompt/Prompt';
 
 export default Prompt;
