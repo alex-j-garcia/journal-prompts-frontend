@@ -1,6 +1,5 @@
-import usePrompt from '@/modules/prompt/hooks/usePrompt';
-import Layout from '@/modules/common/components/Layout';
 import JournalEntry from '@/modules/prompt/components/JournalEntry';
+import usePrompt from '@/modules/prompt/hooks/usePrompt';
 
 const Prompt = ({ user, }) => {
   const {
@@ -14,12 +13,10 @@ const Prompt = ({ user, }) => {
   }
 
   return (
-    <Layout user={user} >
-      <div>
-        {dailyPrompt.content ? <h2>{dailyPrompt.content}</h2> : ''}
-        <JournalEntry prompt={{ dailyPrompt, setPrompt, user }} />
-      </div>
-    </Layout>
+    <div>
+      {dailyPrompt.content ? <h2>{dailyPrompt.content}</h2> : ''}
+      <JournalEntry prompt={{ dailyPrompt, setPrompt, user }} />
+    </div>
   );
 }
 

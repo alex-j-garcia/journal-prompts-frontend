@@ -1,10 +1,8 @@
-import Layout from '@/modules/common/components/Layout';
-
 const Feed = ({ user }) => {
   return (
-    <Layout user={user}>
+    <div>
       <h2>Global Feed</h2>
-    </Layout>
+    </div>
   );
 };
 
