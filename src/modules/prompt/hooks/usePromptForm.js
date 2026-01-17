@@ -24,7 +24,7 @@ const usePromptForm = ({ dailyPrompt, setPrompt, user }) => {
 
       setAnswer('');
       setWordCount('');
-      setPrompt({ ...prompt, answers: allPromptAnswers });
+      setPrompt({ ...dailyPrompt, answers: allPromptAnswers });
     } catch (error) {
       console.log(`Error submitting answer: ${error}`)
     }

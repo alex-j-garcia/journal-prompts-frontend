@@ -6,7 +6,7 @@ import answersService from '@/services/answers';
 const usePrompt = (user) => {
   const [prompt, setPrompt] = useState({});
   const [isLoading, setIsLoading] = useState(false);
-  const [isRefetch, setIsRefetch] = useState(false);
+  const [_isRefetch, setIsRefetch] = useState(false);
   const [localEntries, setLocalEntries] = useLocalStorage();
 
   // const setActivePrompt = async () => {
