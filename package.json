@@ -3,15 +3,6 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "dev:mobile": "NODE_ENV=mobile npm run dev -- --host 0.0.0.0",
-    "lint": "eslint .",
-    "preview": "vite preview",
-    "server": "json-server -p3001 --watch db.json",
-    "test": "vitest"
-  },
   "dependencies": {
     "axios": "~1.7.9",
     "react": "^18.3.1",
@@ -31,5 +22,14 @@
     "json-server": "~1.0.0-beta.3",
     "vite": "^6.0.5",
     "vitest": "~3.1.1"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "dev:mobile": "NODE_ENV=mobile npm run dev -- --host 0.0.0.0",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "server": "json-server -p3001 --watch db.json",
+    "test": "vitest"
   }
 }

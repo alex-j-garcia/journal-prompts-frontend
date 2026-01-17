@@ -1,20 +1,15 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom'; 
+import constants from '@/constants';
 
 const Navigation = ({ user }) => {
-  const loggedInLinks = links.filter((link) => {
-    if (!user && link.text === 'global feed') {
-      return null;
-    } else if (user && link.text === 'login') {
-      return null;
-    } else {
-      return link;
-    }
-  });
+  const linksToDisplay = user
+    ? links.filter((link) => link.text !== 'login')
+    : links;
 
-  return (
+  return (    
     <nav>
       <ul>
-        {loggedInLinks.map((link) => (
+        {linksToDisplay.map((link) => (
           <li key={link.text}>
             <Link to={link.href}>{link.text}</Link>
           </li>
@@ -26,16 +21,16 @@ const Navigation = ({ user }) => {
 
 const links = [
   {
-    href: '/',
+    href: constants.URLS.HOME,
     text: 'home',
   },
   {
-    href: '/login',
-    text: 'login',
+    href: constants.URLS.FEED,
+    text: 'global feed',
   },
   {
-    href: '/global-feed',
-    text: 'global feed',
+    href: constants.URLS.LOGIN,
+    text: 'login',
   },
 ];
 

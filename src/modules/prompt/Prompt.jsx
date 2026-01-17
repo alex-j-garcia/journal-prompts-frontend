@@ -1,13 +1,11 @@
-import usePrompt from '@modules/prompt/usePrompt';
-import Layout from '@modules/common/components/Layout';
-import PromptForm from '@modules/prompt/PromptForm';
-import AnswersList from '@modules/common/components/AnswersList';
+import JournalEntry from '@/modules/prompt/components/JournalEntry';
+import usePrompt from '@/modules/prompt/hooks/usePrompt';
 
 const Prompt = ({ user, }) => {
   const {
-    prompt,
+    prompt: dailyPrompt,
+    setPrompt,
     isLoading,
-    triggerRefetch,
   } = usePrompt(user);
 
   if (isLoading) {
@@ -15,21 +13,10 @@ const Prompt = ({ user, }) => {
   }
 
   return (
-    <Layout user={user} >
-      <h2>{prompt.content ? prompt.content : ''}</h2>
-      {prompt.answers && prompt.answers.length
-        ? <AnswersList answers={prompt.answers} /> 
-        : (
-          <>
-            <PromptForm
-              user={user}
-              prompt={prompt}
-              triggerRefetch={triggerRefetch}
-            />
-          </>
-        )
-      }
-    </Layout>
+    <div>
+      {dailyPrompt.content ? <h2>{dailyPrompt.content}</h2> : ''}
+      <JournalEntry prompt={{ dailyPrompt, setPrompt, user }} />
+    </div>
   );
 }
 
