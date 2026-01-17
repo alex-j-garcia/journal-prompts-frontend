@@ -3,6 +3,7 @@ import promptsService from '@/services/prompts';
 
 const usePrompt = (user) => {
   const [prompt, setPrompt] = useState({});
+  const [error, setError] = useState(null); 
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
@@ -10,8 +11,9 @@ const usePrompt = (user) => {
       try {
         const prompt = await promptsService.getActivePrompt(user);
         setPrompt(prompt);
-      } catch (error) {
-        console.log(`Error fetching prompt: ${error}`);
+      } catch (exception) {
+        console.log(`Error fetching prompt: ${exception}`);
+        setError(exception);
       } finally {
         setIsLoading(false);
       }
@@ -23,6 +25,7 @@ const usePrompt = (user) => {
   return { 
     prompt,
     setPrompt,
+    error,
     isLoading,
   };
 };
