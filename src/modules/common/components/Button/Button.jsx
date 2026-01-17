@@ -1,6 +1,9 @@
-const Button = ({ children, onClick, }) => {
+const Button = ({ children, onClick, type = 'button' }) => {
   return (
-    <button onClick={onClick}>
+    <button
+      type={type}
+      onClick={onClick}
+    >
       {children}
     </button>
   );

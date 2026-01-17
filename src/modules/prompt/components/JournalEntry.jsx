@@ -2,12 +2,12 @@ import PromptForm from '@/modules/prompt/components/PromptForm';
 import AnswersList from '@/modules/common/components/AnswersList';
 
 const JournalEntry = ({ prompt }) => {
-  const { dailyPrompt, setPrompt, user } = prompt;
+  const { answers } = prompt.dailyPrompt;
 
   return (
     <>
-      {dailyPrompt.answers && dailyPrompt.answers.length
-        ? <AnswersList answers={dailyPrompt.answers} />
+      {answers && answers.length
+        ? <AnswersList answers={answers} />
         : <PromptForm prompt={prompt} /> 
       }
     </>

@@ -1,3 +1,4 @@
+import Button from '@/modules/common/components/Button';
 import useLoginForm from '@/modules/login/hooks/useLoginForm';
 
 const LoginForm = ({ handleLogin }) => {
@@ -29,7 +30,7 @@ const LoginForm = ({ handleLogin }) => {
           value={credentials.password}
         />
       </div>
-      <button type='submit'>Login</button>
+      <Button type='submit'>Login</Button>
     </form>
   );
 };
