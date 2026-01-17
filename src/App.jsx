@@ -10,7 +10,7 @@ function App() {
   const [user, setUser] = useUser();
 
   return (
-    <Layout user={user}>
+    <Layout user={user} setUser={setUser}>
       <div className='app'>
         <Routes>
           <Route

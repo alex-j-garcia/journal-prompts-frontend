@@ -1,7 +1,8 @@
 const URLS = {
   HOME: '/',
   LOGIN: '/login',
-  FEED: '/feed'
+  FEED: '/feed',
+  LOGOUT: '/logout',
 };
 
 const ENDPOINTS = {

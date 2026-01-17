@@ -1,13 +1,9 @@
-import Navigation from '@/modules/common/components/Navigation';
 import Header from '@/modules/common/components/Header';
 
-const Layout = ({ user, children, }) => {
+const Layout = ({ user, setUser, children, }) => {
   return (
     <div>
-      <Header>
-        <h1>📖 Journal Prompts</h1>
-        <Navigation user={user} />
-      </Header>
+      <Header userState={{user, setUser}}/>
       <main>
         {children}
       </main>
