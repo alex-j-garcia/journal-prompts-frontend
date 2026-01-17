@@ -14,7 +14,7 @@ const Prompt = ({ user, }) => {
 
   return (
     <div>
-      {dailyPrompt.content ? <h2>{dailyPrompt.content}</h2> : ''}
+      <h2>{dailyPrompt.content}</h2>
       <JournalEntry prompt={{ dailyPrompt, setPrompt, user }} />
     </div>
   );
