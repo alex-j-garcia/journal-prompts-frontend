@@ -1,16 +1,13 @@
 const createAuthenticationHeaderFromUser = (user) => {
-  const customHeaders = {};
-
   if (!user) {
-    customHeaders.headers = {};
-    return customHeaders;
+    return {
+      authorization: null,
+    }
   }
 
-  customHeaders.headers = user.token
-    ? { authorization: `Bearer ${user.token}` }
-    : { user: user.id };
-
-  return customHeaders;
+  return {
+    authorization: `Bearer ${user.token}`,
+  };
 };
 
 export default createAuthenticationHeaderFromUser;

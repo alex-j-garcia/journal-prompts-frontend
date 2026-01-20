@@ -6,7 +6,12 @@ const getActivePrompt = async (user) => {
   const authenticationHeader = createAuthenticationHeaderFromUser(user);
   
   try {
-    const { data: activePrompt } = await api.get(constants.ENDPOINTS.ACTIVE_PROMPT, authenticationHeader);
+    const { data: activePrompt } = await api.get(
+      constants.ENDPOINTS.ACTIVE_PROMPT,
+      {
+        headers: { ...authenticationHeader },
+      }
+    );
     return activePrompt;
   } catch (error) {
     console.log(error.response.data);

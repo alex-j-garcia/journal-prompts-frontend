@@ -1,11 +1,13 @@
-const Notification = ({ message }) => {
-  if (!message) {
-    return null;
-  }
+const Notification = ({ messages }) => {
+  const listItems = messages.map((message) => (
+    <li key={message}>{message}</li>
+  ));
 
   return (
     <div className='notification'>
-      <p className='notification-message'>{message}</p>
+      <ul className='notification-messages'>
+        {listItems}
+      </ul>
     </div>
   );
 };

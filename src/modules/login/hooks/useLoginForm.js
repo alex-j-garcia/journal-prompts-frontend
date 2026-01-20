@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import loginService from '@/services/login';
 
 const useLoginForm = (handleLogin) => {
-  const [formHint, setFormHint] = useState('');
+  const [errors, setErrors] = useState([]);
   const [credentials, setCredentials] = useState({
     username: '',
     password: '',
@@ -15,13 +15,20 @@ const useLoginForm = (handleLogin) => {
     submitEvent.preventDefault();
 
     try {
-      const bearerToken = await loginService.getBearerToken(credentials);
+      const authenticationResponse = await loginService.getBearerToken(credentials);
+
+      if (authenticationResponse.status !== 'OK') {
+        const { data: errorMessage } = authenticationResponse;
+        setErrors(() => [ errorMessage ]);
+        return;
+      }
+
+      const { data: bearerToken } = authenticationResponse;
       handleLogin(bearerToken);
       navigate('/');
     } catch (error) {
-      setFormHint(`${error.name}: ${error.message}`);
+      console.error(`Error while fetching bearer token: ${error}`);
     }
-
   };
 
   const updateCredentials = async (changeEvent) => {
@@ -31,7 +38,7 @@ const useLoginForm = (handleLogin) => {
 
   return {
     login,
-    formHint,
+    errors,
     credentials,
     updateCredentials,
   };
