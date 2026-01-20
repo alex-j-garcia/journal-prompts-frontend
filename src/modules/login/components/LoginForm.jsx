@@ -1,16 +1,18 @@
+import Button from '@/modules/common/components/Button';
+import Notification from '@/modules/common/components/Notification';
 import useLoginForm from '@/modules/login/hooks/useLoginForm';
 
 const LoginForm = ({ handleLogin }) => {
   const {
     login,
-    formHint,
+    errors,
     credentials,
     updateCredentials,
   } = useLoginForm(handleLogin);
 
   return (
     <form onSubmit={login}>
-      <span>{formHint}</span>
+      <Notification messages={errors} />
       <div>
         <label htmlFor='username'>username:</label>
         <input
@@ -29,7 +31,7 @@ const LoginForm = ({ handleLogin }) => {
           value={credentials.password}
         />
       </div>
-      <button type='submit'>Login</button>
+      <Button type='submit'>Login</Button>
     </form>
   );
 };

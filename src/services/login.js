@@ -4,9 +4,16 @@ import constants from '@/constants';
 const getBearerToken = async (credentials) => {
   try {
     const { data: bearerToken } = await api.post(constants.ENDPOINTS.LOGIN, credentials);
-    return bearerToken;
+    return {
+      status: 'OK',
+      data: bearerToken,
+    };
   } catch (error) {
-    console.log(error.response.data);
+    const { message } = error.response.data;
+    return {
+      status: 'ERROR',
+      data: message,
+    }
   }
 };
 
