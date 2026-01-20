@@ -14,12 +14,17 @@ const useLoginForm = (handleLogin) => {
   const login = async (submitEvent) => {
     submitEvent.preventDefault();
 
+    if (!canSubmitForm(credentials)) {
+      setErrors(getErrorDetails(credentials));
+      return;
+    }
+
     try {
       const authenticationResponse = await loginService.getBearerToken(credentials);
 
       if (authenticationResponse.status !== 'OK') {
         const { data: errorMessage } = authenticationResponse;
-        setErrors(() => [ errorMessage ]);
+        setErrors([ errorMessage ]);
         return;
       }
 
@@ -43,5 +48,23 @@ const useLoginForm = (handleLogin) => {
     updateCredentials,
   };
 };
+
+function canSubmitForm({ username, password }) {
+  return username && password;
+}
+
+function getErrorDetails({ username, password }) {
+  const errors = [];
+  
+  if (!username) {
+    errors.push('username is required');
+  }
+
+  if (!password) {
+    errors.push('password is required')
+  }
+
+  return errors;
+}
 
 export default useLoginForm;
